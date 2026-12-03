@@ -767,11 +767,12 @@ sealed class MainWindow : Window
         var fps = Choice(["30", "40", "45", "60", "90", "120", "144", "display"], ini.Get("fps_limit") ?? "60");
         var size = Choice(["800x450", "854x480", "960x720", "1080x1920", "1200x800", "1280x720", "1280x800",
             "1440x1080", "1600x900", "1620x1080", "1920x1080", "1920x1200", "2560x1080", "2560x1440",
-            "3440x1440", "3840x2160", "5120x1440"], ini.Get("window_size") ?? "1280x800");
+            "3440x1440", "3840x1080", "3840x2160", "5120x1440", "5120x2160"], ini.Get("window_size") ?? "1280x800");
         bool renderScaleAvailable = File.Exists(Path.Combine(state.Target, "build", "svhost_supported.txt")) &&
             File.ReadAllText(Path.Combine(state.Target, "build", "svhost_supported.txt")).Trim() == "1";
         var renderScale = Choice(["800x450", "854x480", "1280x720", "1920x1080", "2560x1440", "3840x2160",
-            "2560x1080", "3440x1440", "5120x1440", "1440x1080", "1620x1080", "1920x1200", "1080x1920"],
+            "2560x1080", "3440x1440", "5120x2160", "3840x1080", "5120x1440", "1440x1080", "1620x1080",
+            "1920x1200", "1080x1920"],
             ini.Get("output_res") ?? "1920x1080");
         renderScale.IsEnabled = renderScaleAvailable;
         var scale = Choice(["fsr", "bilinear"], ini.Get("upscaler") ?? "fsr");
@@ -883,9 +884,10 @@ sealed class MainWindow : Window
             SelectProbe(fps, "FPS_LIMIT", ["30", "40", "45", "60", "90", "120", "144", "display"]);
             SelectProbe(size, "WINDOW_SIZE", ["800x450", "854x480", "960x720", "1080x1920", "1200x800", "1280x720", "1280x800",
                 "1440x1080", "1600x900", "1620x1080", "1920x1080", "1920x1200", "2560x1080", "2560x1440",
-                "3440x1440", "3840x2160", "5120x1440"]);
+                "3440x1440", "3840x1080", "3840x2160", "5120x1440", "5120x2160"]);
             SelectProbe(renderScale, "OUTPUT_RES", ["800x450", "854x480", "1280x720", "1920x1080", "2560x1440", "3840x2160",
-                "2560x1080", "3440x1440", "5120x1440", "1440x1080", "1620x1080", "1920x1200", "1080x1920"]);
+                "2560x1080", "3440x1440", "5120x2160", "3840x1080", "5120x1440", "1440x1080", "1620x1080",
+                "1920x1200", "1080x1920"]);
             SelectProbe(scale, "UPSCALER", ["fsr", "bilinear"]);
             SelectProbe(present, "VK_PRESENT", ["mailbox", "fifo", "immediate"]);
             SelectProbe(overlay, "PERF_OVERLAY", ["off", "fps", "full"]);
